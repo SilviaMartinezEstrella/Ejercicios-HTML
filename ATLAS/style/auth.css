@@ -1,0 +1,253 @@
+/* ================= 登录 / 注册 页面 ================= */
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  max-width: 940px;
+  margin: 40px auto 0;
+  background: var(--tarjeta);
+  border: 2px solid var(--acento);
+}
+
+/* ---- 左侧装饰栏 ---- */
+.auth-lateral {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px 32px;
+  color: white;
+  background: linear-gradient(160deg, #1d4ed8 0%, #3b6fa8 55%, #6fb1d9 100%);
+}
+
+.auth-lateral .logo-mini {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  opacity: 0.9;
+}
+
+.auth-lateral h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  line-height: 1.25;
+}
+
+.auth-lateral ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.auth-lateral li::before {
+  content: "★";
+  margin-right: 10px;
+  color: #ffe066;
+}
+
+/* ---- 右侧表单 ---- */
+.auth-form { padding: 40px 36px; }
+
+.auth-form .insignia-pagina {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  background: var(--insignia);
+  color: white;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.auth-form h1 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--titulo);
+}
+
+.auth-form .subtitulo {
+  margin: 0 0 24px;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.campo { margin-bottom: 16px; }
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--titulo);
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="password"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--fondo);
+  color: var(--texto);
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(47, 111, 214, 0.2);
+}
+
+.campo.error input { border-color: #d64545; }
+.campo.ok input { border-color: #3a9d5d; }
+
+.mensaje-error {
+  display: none;
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: #d64545;
+}
+
+.campo.error .mensaje-error { display: block; }
+
+/* 密码框 + 显示按钮 */
+.input-pass { position: relative; }
+.input-pass input { padding-right: 76px; }
+
+.ver-pass {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  background: none;
+  border: none;
+  color: var(--acento);
+  font-size: 0.78rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 密码强度条 */
+.fuerza { margin-top: 8px; }
+
+.fuerza-barra {
+  height: 5px;
+  background: var(--linea);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fuerza-barra span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #d64545;
+  transition: width 0.25s, background 0.25s;
+}
+
+.fuerza-texto { margin: 4px 0 0; font-size: 0.75rem; opacity: 0.75; }
+
+.fuerza.media .fuerza-barra span { width: 66%; background: #e0a020; }
+.fuerza.debil .fuerza-barra span { width: 33%; background: #d64545; }
+.fuerza.fuerte .fuerza-barra span { width: 100%; background: #3a9d5d; }
+
+/* 勾选项 */
+.check { margin-bottom: 12px; }
+
+.check label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.check input { margin-top: 3px; accent-color: var(--acento); }
+.check a { color: var(--acento); }
+.check.error .mensaje-error { display: block; }
+.check.error label { color: #d64545; }
+
+.fila-opciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.fila-opciones .check { margin: 0; }
+.fila-opciones a { font-size: 0.85rem; color: var(--acento); }
+
+.boton-grande {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  background: var(--acento);
+  color: white;
+  border: 2px solid var(--acento);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.boton-grande:hover { filter: brightness(1.1); }
+
+.politica {
+  margin: 16px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.politica a { color: var(--acento); }
+
+.auth-pie {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--linea);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.auth-pie a { color: var(--acento); font-weight: bold; }
+
+/* 成功提示 */
+.exito {
+  display: none;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--suave);
+  border-left: 4px solid #3a9d5d;
+  font-size: 0.9rem;
+}
+
+.exito.visible { display: block; }
+
+/* ---- 小屏幕 ---- */
+@media (max-width: 800px) {
+  .auth { grid-template-columns: 1fr; margin-top: 24px; }
+  .auth-lateral { padding: 24px; }
+  .auth-lateral ul { display: none; }
+  .auth-form { padding: 28px 22px; }
+}
