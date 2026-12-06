@@ -18,16 +18,13 @@
         </nav>
 
         <div class="iconos">
-          <form id="form-buscar" class="buscador" role="search">
-            <input type="search" placeholder="Buscar..." aria-label="Buscar">
-            <button type="submit" class="icono" aria-label="Buscar">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
-            </button>
-          </form>
-
-          <a href="filtros.html" class="icono" aria-label="Filtrar">
-            <svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>
+          <a href="busqueda.html" class="icono" aria-label="Buscar">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
           </a>
+
+          <button id="btn-filtros" class="icono" aria-label="Filtrar">
+            <svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>
+          </button>
 
           <div class="usuario">
             <button id="btn-usuario" class="icono" aria-label="Usuario">
@@ -51,7 +48,9 @@
       <div class="fila-logo">
         <nav class="continentes continentes-izq" aria-label="Continentes (1)">
           <a href="continente.html?c=antartida" data-c="antartida">Antártida</a>
+          <span class="sep" aria-hidden="true">•</span>
           <a href="continente.html?c=asia" data-c="asia">Asia</a>
+          <span class="sep" aria-hidden="true">•</span>
           <a href="continente.html?c=europa" data-c="europa">Europa</a>
         </nav>
 
@@ -62,7 +61,9 @@
 
         <nav class="continentes continentes-der" aria-label="Continentes (2)">
           <a href="continente.html?c=oceania" data-c="oceania">Oceanía</a>
+          <span class="sep" aria-hidden="true">•</span>
           <a href="continente.html?c=america" data-c="america">América</a>
+          <span class="sep" aria-hidden="true">•</span>
           <a href="continente.html?c=africa" data-c="africa">África</a>
         </nav>
       </div>
@@ -126,11 +127,43 @@
     </div>
   </aside>
 
-  <main>
-    <div class="barra-herramientas">
-      <button id="btn-ver-guardados" class="boton-modo"></button>
-    </div>
+  <aside id="lateral-filtros" class="lateral" aria-label="Filtrar artículos">
+    <button id="btn-cerrar-filtros" class="icono cerrar cerrar-circulo" aria-label="Cerrar filtros">✕</button>
 
+    <h2 class="titulo-filtros">Filtrar artículos</h2>
+
+    <form id="form-filtros">
+      <div class="bloque-filtro">
+        <h3 class="subtitulo-filtro">FECHA</h3>
+        <div class="fila-fechas">
+          <label>
+            <span>DESDE</span>
+            <input type="date" id="filtro-desde">
+          </label>
+          <label>
+            <span>HASTA</span>
+            <input type="date" id="filtro-hasta">
+          </label>
+        </div>
+      </div>
+
+      <div class="bloque-filtro">
+        <h3 class="subtitulo-filtro">Etiquetas</h3>
+        <div class="lista-etiquetas-filtro">
+          <button type="button" class="tag-filtro activo" data-tag="Europa">#Europa</button>
+          <button type="button" class="tag-filtro" data-tag="Playa">#Playa</button>
+          <button type="button" class="tag-filtro" data-tag="Ciudad">#Ciudad</button>
+        </div>
+        <button type="button" id="btn-mas-filtros" class="btn-anadir-filtros">
+          AÑADIR FILTROS <span>+</span>
+        </button>
+      </div>
+
+      <button type="submit" class="boton btn-buscar-filtros">BUSCAR</button>
+    </form>
+  </aside>
+
+  <main>
     <div id="filtro-activo" class="filtro-activo" hidden>
       <span>Filtrando por: <strong id="filtro-nombre"></strong></span>
       <button id="quitar-filtro" class="boton-modo">Quitar filtros</button>
@@ -180,7 +213,7 @@
         </article>
 
         <section class="en-noviembre">
-          <h3>En #NombreNoviembre</h3>
+          <h3>En #ATLASNoviembre</h3>
           <div class="autores">
             <div class="autor-perfil"><span class="avatar"></span><span>Luisa Pérez</span></div>
             <div class="autor-perfil"><span class="avatar"></span><span>Marta Candel</span></div>
@@ -306,7 +339,266 @@
 
       </div>
     </section>
+
+    <section class="seccion">
+      <h2 class="titulo-continente"><a href="continente.html?c=europa">Europa <span>›</span></a></h2>
+      <div class="rejilla">
+
+        <article class="articulo">
+          <div class="cabecera-tarjeta">
+            <p class="insignia"><span class="categoria">Europa</span> <span class="tiempo"></span></p>
+            <button class="boton-modo guardar"></button>
+          </div>
+          <div class="imagen"></div>
+          <p class="meta"><span class="fecha">13 de noviembre de 2026</span> <span class="autor">By Luisa Pérez</span></p>
+          <h2>Los pueblos blancos de la sierra de Cádiz</h2>
+          <div class="texto">
+            <p>Calles estrechas, fachadas encaladas y miradores abiertos entre montañas en el sur de España.</p>
+          </div>
+          <div class="acciones">
+            <button class="etiqueta">#Europa</button>
+            <button class="etiqueta">#Cultura</button>
+          </div>
+        </article>
+
+        <article class="articulo">
+          <div class="cabecera-tarjeta">
+            <p class="insignia"><span class="categoria">Europa</span> <span class="tiempo"></span></p>
+            <button class="boton-modo guardar"></button>
+          </div>
+          <div class="imagen"></div>
+          <p class="meta"><span class="fecha">14 de noviembre de 2026</span> <span class="autor">By Carlos Ariza</span></p>
+          <h2>Ruta en bicicleta por los canales de Ámsterdam</h2>
+          <div class="texto">
+            <p>Puentes históricos, barrios tranquilos y cafés junto al agua fuera del circuito turístico habitual.</p>
+          </div>
+          <div class="acciones">
+            <button class="etiqueta">#Europa</button>
+            <button class="etiqueta">#Ciudad</button>
+          </div>
+        </article>
+
+        <article class="articulo">
+          <div class="cabecera-tarjeta">
+            <p class="insignia"><span class="categoria">Europa</span> <span class="tiempo"></span></p>
+            <button class="boton-modo guardar"></button>
+          </div>
+          <div class="imagen"></div>
+          <p class="meta"><span class="fecha">15 de noviembre de 2026</span> <span class="autor">By Marta Candel</span></p>
+          <h2>Los acantilados de Moher al amanecer</h2>
+          <div class="texto">
+            <p>Viento atlántico, senderos verdes y vistas infinitas sobre la costa oeste de Irlanda.</p>
+          </div>
+          <div class="acciones">
+            <button class="etiqueta">#Europa</button>
+            <button class="etiqueta">#Naturaleza</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2 class="titulo-continente"><a href="continente.html?c=oceania">Oceanía <span>›</span></a></h2>
+      <div class="rejilla">
+
+        <article class="articulo">
+          <div class="cabecera-tarjeta">
+            <p class="insignia"><span class="categoria">Oceanía</span> <span class="tiempo"></span></p>
+            <button class="boton-modo guardar"></button>
+          </div>
+          <div class="imagen"></div>
+          <p class="meta"><span class="fecha">16 de noviembre de 2026</span> <span class="autor">By Shea García</span></p>
+          <h2>La Gran Barrera de Coral desde dentro</h2>
+          <div class="texto">
+            <p>Un recorrido responsable por arrecifes llenos de vida frente a la costa de Queensland.</p>
+          </div>
+          <div class="acciones">
+            <button class="etiqueta">#Oceanía</button>
+            <button class="etiqueta">#Naturaleza</button>
+          </div>
+        </article>
+
+        <article class="articulo">
+          <div class="cabecera-tarjeta">
+            <p class="insignia"><span class="categoria">Oceanía</span> <span class="tiempo"></span></p>
+            <button class="boton-modo guardar"></button>
+          </div>
+          <div class="imagen"></div>
+          <p class="meta"><span class="fecha">17 de noviembre de 2026</span> <span class="autor">By Luisa Pérez</span></p>
+          <h2>Senderismo entre volcanes en Nueva Zelanda</h2>
+          <div class="texto">
+            <p>Lagos esmeralda, cráteres humeantes y paisajes que parecen sacados de otro planeta.</p>
+          </div>
+          <div class="acciones">
+            <button class="etiqueta">#Oceanía</button>
+            <button class="etiqueta">#Aventura</button>
+          </div>
+        </article>
+
+        <article class="articulo">
+          <div class="cabecera-tarjeta">
+            <p class="insignia"><span class="categoria">Oceanía</span> <span class="tiempo"></span></p>
+            <button class="boton-modo guardar"></button>
+          </div>
+          <div class="imagen"></div>
+          <p class="meta"><span class="fecha">18 de noviembre de 2026</span> <span class="autor">By Carlos Ariza</span></p>
+          <h2>Las playas escondidas de Fiyi</h2>
+          <div class="texto">
+            <p>Aguas cristalinas, aldeas costeras y el ritmo pausado de las islas del Pacífico Sur.</p>
+          </div>
+          <div class="acciones">
+            <button class="etiqueta">#Oceanía</button>
+            <button class="etiqueta">#Playa</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2 class="titulo-continente"><a href="continente.html?c=america">América <span>›</span></a></h2>
+      <div class="rejilla">
+
+        <article class="articulo">
+          <div class="cabecera-tarjeta">
+            <p class="insignia"><span class="categoria">América</span> <span class="tiempo"></span></p>
+            <button class="boton-modo guardar"></button>
+          </div>
+          <div class="imagen"></div>
+          <p class="meta"><span class="fecha">19 de noviembre de 2026</span> <span class="autor">By Marta Candel</span></p>
+          <h2>Los glaciares de la Patagonia argentina</h2>
+          <div class="texto">
+            <p>Caminatas sobre hielo milenario y lagos turquesa al pie de la cordillera de los Andes.</p>
+          </div>
+          <div class="acciones">
+            <button class="etiqueta">#América</button>
+            <button class="etiqueta">#Aventura</button>
+          </div>
+        </article>
+
+        <article class="articulo">
+          <div class="cabecera-tarjeta">
+            <p class="insignia"><span class="categoria">América</span> <span class="tiempo"></span></p>
+            <button class="boton-modo guardar"></button>
+          </div>
+          <div class="imagen"></div>
+          <p class="meta"><span class="fecha">20 de noviembre de 2026</span> <span class="autor">By Shea García</span></p>
+          <h2>Sabores tradicionales en Oaxaca</h2>
+          <div class="texto">
+            <p>Moles artesanales, mercados coloridos y talleres de barro negro en el corazón de México.</p>
+          </div>
+          <div class="acciones">
+            <button class="etiqueta">#América</button>
+            <button class="etiqueta">#Gastronomía</button>
+          </div>
+        </article>
+
+        <article class="articulo">
+          <div class="cabecera-tarjeta">
+            <p class="insignia"><span class="categoria">América</span> <span class="tiempo"></span></p>
+            <button class="boton-modo guardar"></button>
+          </div>
+          <div class="imagen"></div>
+          <p class="meta"><span class="fecha">21 de noviembre de 2026</span> <span class="autor">By Luisa Pérez</span></p>
+          <h2>Otoño en los parques de Nueva York</h2>
+          <div class="texto">
+            <p>Hojas doradas, librerías independientes y paseos tranquilos lejos del bullicio de Times Square.</p>
+          </div>
+          <div class="acciones">
+            <button class="etiqueta">#América</button>
+            <button class="etiqueta">#Ciudad</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2 class="titulo-continente"><a href="continente.html?c=africa">África <span>›</span></a></h2>
+      <div class="rejilla">
+
+        <article class="articulo">
+          <div class="cabecera-tarjeta">
+            <p class="insignia"><span class="categoria">África</span> <span class="tiempo"></span></p>
+            <button class="boton-modo guardar"></button>
+          </div>
+          <div class="imagen"></div>
+          <p class="meta"><span class="fecha">22 de noviembre de 2026</span> <span class="autor">By Carlos Ariza</span></p>
+          <h2>Noche bajo las estrellas en el desierto del Sáhara</h2>
+          <div class="texto">
+            <p>Dunas doradas, silencio absoluto y hospitalidad bereber en las puertas de Merzouga.</p>
+          </div>
+          <div class="acciones">
+            <button class="etiqueta">#África</button>
+            <button class="etiqueta">#Aventura</button>
+          </div>
+        </article>
+
+        <article class="articulo">
+          <div class="cabecera-tarjeta">
+            <p class="insignia"><span class="categoria">África</span> <span class="tiempo"></span></p>
+            <button class="boton-modo guardar"></button>
+          </div>
+          <div class="imagen"></div>
+          <p class="meta"><span class="fecha">23 de noviembre de 2026</span> <span class="autor">By Marta Candel</span></p>
+          <h2>La gran migración en el Serengueti</h2>
+          <div class="texto">
+            <p>Llanuras infinitas y fauna salvaje en uno de los ecosistemas más impresionantes de Tanzania.</p>
+          </div>
+          <div class="acciones">
+            <button class="etiqueta">#África</button>
+            <button class="etiqueta">#Naturaleza</button>
+          </div>
+        </article>
+
+        <article class="articulo">
+          <div class="cabecera-tarjeta">
+            <p class="insignia"><span class="categoria">África</span> <span class="tiempo"></span></p>
+            <button class="boton-modo guardar"></button>
+          </div>
+          <div class="imagen"></div>
+          <p class="meta"><span class="fecha">24 de noviembre de 2026</span> <span class="autor">By Shea García</span></p>
+          <h2>Colores y especias en los zocos de Marrakech</h2>
+          <div class="texto">
+            <p>Plazas llenas de vida, patios interiores y aromas de menta y canela en cada esquina.</p>
+          </div>
+          <div class="acciones">
+            <button class="etiqueta">#África</button>
+            <button class="etiqueta">#Cultura</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
   </main>
+
+  <footer class="pie-pagina">
+    <div class="pie-logo">ATLAS</div>
+
+    <div class="redes pie-redes">
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5"/></svg>
+      </a>
+      <a href="#" aria-label="X">
+        <svg viewBox="0 0 24 24"><path d="M4 4l11.7 16h4.3L8.3 4H4zm14.3 0L4 20h2.5L20.8 4h-2.5z"/></svg>
+      </a>
+      <a href="#" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>
+      </a>
+    </div>
+
+    <nav class="pie-enlaces" aria-label="Enlaces legales">
+      <a href="#">Ayuda</a>
+      <span class="sep">|</span>
+      <a href="#">Sobre Nosotros</a>
+      <span class="sep">|</span>
+      <a href="#">Términos y Privacidad</a>
+    </nav>
+
+    <p class="pie-copy">© 2026 ATLAS Travel Magazine.</p>
+  </footer>
 
   <script src="script/menu.js"></script>
   <script src="script/articulos.js"></script>

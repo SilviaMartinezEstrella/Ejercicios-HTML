@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscar artículos - ATLAS Travel Magazine</title>
+  <link rel="stylesheet" href="style/estilo.css">
+  <link rel="stylesheet" href="style/busqueda.css">  
+</head>
+<body>
+  <div id="progreso"></div>
+
+  <header id="cabecera">
+    <div class="barra" id="barra">
+      <div class="fila-superior">
+        <nav class="enlaces-superiores" aria-label="Información">
+          <a href="#">Contacto</a>
+          <a href="#">Sobre nosotros</a>
+          <a href="#">Ayuda</a>
+        </nav>
+
+        <div class="iconos">
+          <a href="busqueda.html" class="icono" aria-label="Buscar">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          </a>
+
+          <button id="btn-filtros" class="icono" aria-label="Filtrar">
+            <svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>
+          </button>
+
+          <div class="usuario">
+            <button id="btn-usuario" class="icono" aria-label="Usuario">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+            </button>
+            <ul id="menu-usuario" class="menu-usuario">
+              <li><a href="login.html">Log in</a></li>
+              <li><a href="registro.html">Registro</a></li>
+              <li class="separador"><a href="datos.html" class="requiere-sesion">Datos personales</a></li>
+              <li><a href="favoritos.html" class="requiere-sesion">Favoritos</a></li>
+              <li><a href="historial.html" class="requiere-sesion">Historial de lectura</a></li>
+            </ul>
+          </div>
+
+          <button id="btn-menu" class="icono" aria-label="Menú">
+            <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="fila-logo">
+        <nav class="continentes continentes-izq" aria-label="Continentes (1)">
+          <a href="continente.html?c=antartida" data-c="antartida">Antártida</a>
+          <span class="sep" aria-hidden="true">•</span>
+          <a href="continente.html?c=asia" data-c="asia">Asia</a>
+          <span class="sep" aria-hidden="true">•</span>
+          <a href="continente.html?c=europa" data-c="europa">Europa</a>
+        </nav>
+
+        <a href="index.html" class="logo">
+          <span class="logo-nombre">ATLAS</span>
+          <span class="logo-sub">TRAVEL MAGAZINE</span>
+        </a>
+
+        <nav class="continentes continentes-der" aria-label="Continentes (2)">
+          <a href="continente.html?c=oceania" data-c="oceania">Oceanía</a>
+          <span class="sep" aria-hidden="true">•</span>
+          <a href="continente.html?c=america" data-c="america">América</a>
+          <span class="sep" aria-hidden="true">•</span>
+          <a href="continente.html?c=africa" data-c="africa">África</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div id="fondo" class="fondo"></div>
+
+  <!-- Menú hamburguesa y panel de filtros (puedes copiarlos igual que en index.html) -->
+  <aside id="lateral" class="lateral" aria-label="Menú principal">
+    <button id="btn-cerrar" class="icono cerrar" aria-label="Cerrar">✕</button>
+    <nav class="enlaces-lateral">
+      <a href="index.html">Inicio</a>
+      <a href="#">Sobre nosotros</a>
+      <a href="#">Preguntas frecuentes</a>
+    </nav>
+  </aside>
+
+  <aside id="lateral-filtros" class="lateral" aria-label="Filtrar artículos">
+    <button id="btn-cerrar-filtros" class="icono cerrar cerrar-circulo" aria-label="Cerrar filtros">✕</button>
+    <h2 class="titulo-filtros">Filtrar artículos</h2>
+    <form id="form-filtros">
+      <div class="bloque-filtro">
+        <h3 class="subtitulo-filtro">FECHA</h3>
+        <div class="fila-fechas">
+          <label><span>DESDE</span><input type="date" id="filtro-desde"></label>
+          <label><span>HASTA</span><input type="date" id="filtro-hasta"></label>
+        </div>
+      </div>
+      <div class="bloque-filtro">
+        <h3 class="subtitulo-filtro">Etiquetas</h3>
+        <div class="lista-etiquetas-filtro">
+          <button type="button" class="tag-filtro" data-tag="Europa">#Europa</button>
+          <button type="button" class="tag-filtro" data-tag="Playa">#Playa</button>
+          <button type="button" class="tag-filtro" data-tag="Ciudad">#Ciudad</button>
+          <button type="button" class="tag-filtro" data-tag="Aventura">#Aventura</button>
+          <button type="button" class="tag-filtro" data-tag="Naturaleza">#Naturaleza</button>
+          <button type="button" class="tag-filtro" data-tag="Cultura">#Cultura</button>
+          <button type="button" class="tag-filtro" data-tag="Gastronomía">#Gastronomía</button>
+        </div>
+      </div>
+      <button type="submit" class="boton btn-buscar-filtros">BUSCAR</button>
+    </form>
+  </aside>
+
+  <main>
+    <!-- Barra de búsqueda grande -->
+    <div class="contenedor-busqueda-grande">
+      <div class="envoltorio-buscador">
+        <form id="form-busqueda-pagina" class="barra-busqueda-grande" role="search" autocomplete="off">
+          <input type="search" id="input-busqueda-pagina" placeholder="Buscar..." aria-label="Buscar artículos">
+          <button type="submit" aria-label="Buscar">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          </button>
+        </form>
+
+        <!-- Lista desplegable de sugerencias -->
+        <ul id="sugerencias-busqueda" class="lista-sugerencias" hidden></ul>
+      </div>
+    </div>
+
+    <p id="sin-resultados" hidden style="text-align: center;">No hay artículos que coincidan con tu búsqueda.</p>
+
+    <!-- Cuadrícula de 4 columnas -->
+    <div id="rejilla-todos" class="rejilla-busqueda"></div>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="pie-logo">ATLAS</div>
+    <p class="pie-copy">© 2026 ATLAS Travel Magazine.</p>
+  </footer>
+
+  <script src="script/menu.js"></script>
+  <script src="script/busqueda.js"></script>
+</body>
+</html>

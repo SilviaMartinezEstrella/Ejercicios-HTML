@@ -2,14 +2,12 @@
   const articulos = document.querySelectorAll(".articulo");
   const progreso = document.getElementById("progreso");
   const listaIndice = document.getElementById("indice-lista");
-  const inputBuscar = document.querySelector("#form-buscar input");
-  const btnVerGuardados = document.getElementById("btn-ver-guardados");
   const filtroActivo = document.getElementById("filtro-activo");
   const filtroNombre = document.getElementById("filtro-nombre");
   const sinResultados = document.getElementById("sin-resultados");
 
   // lo que el usuario ha elegido filtrar ahora mismo
-  const estado = { etiqueta: null, soloGuardados: false, texto: "" };
+  const estado = { etiqueta: null, texto: "" };
 
   // si venimos de otra página (continente.html) con ?etiqueta=... o ?q=...
   const params = new URLSearchParams(window.location.search);
@@ -18,7 +16,6 @@
   }
   if (params.get("q")) {
     estado.texto = params.get("q");
-    inputBuscar.value = estado.texto;
   }
 
   // ---------- 0. Un id para cada artículo (para el índice) ----------
@@ -61,19 +58,13 @@
 
   function actualizarGuardados() {
     const lista = leerGuardados();
-    let cuantos = 0;
     articulos.forEach(function (art) {
       const boton = art.querySelector(".guardar");
       const guardado = lista.includes(art.id);
-      if (guardado) {
-        cuantos++;
-      }
       boton.textContent = guardado ? "★" : "☆";
       boton.title = guardado ? "Quitar de guardados" : "Guardar";
       boton.classList.toggle("activo", guardado);
     });
-    btnVerGuardados.textContent = "★ Mis guardados (" + cuantos + ")";
-    btnVerGuardados.classList.toggle("activo", estado.soloGuardados);
   }
 
   // ---------- 4. Resaltar coincidencias de la búsqueda ----------
@@ -138,7 +129,6 @@
   // ---------- 6. Aplicar filtros (etiqueta + guardados + búsqueda) ----------
   function aplicarFiltros() {
     const termino = estado.texto.trim();
-    const guardados = leerGuardados();
     let visibles = 0;
 
     articulos.forEach(function (art) {
@@ -150,9 +140,8 @@
       ).toLowerCase();
 
       const okEtiqueta = estado.etiqueta === null || etiquetas.includes(estado.etiqueta);
-      const okGuardado = !estado.soloGuardados || guardados.includes(art.id);
       const okTexto = termino === "" || contenido.includes(termino.toLowerCase());
-      const visible = okEtiqueta && okGuardado && okTexto;
+      const visible = okEtiqueta && okTexto;
 
       art.hidden = !visible;
       if (visible) {
@@ -172,9 +161,6 @@
     const partes = [];
     if (estado.etiqueta) {
       partes.push(estado.etiqueta);
-    }
-    if (estado.soloGuardados) {
-      partes.push("guardados");
     }
     if (termino !== "") {
       partes.push("«" + termino + "»");
@@ -217,24 +203,11 @@
     });
   });
 
-  // botón "Mis guardados"
-  btnVerGuardados.addEventListener("click", function () {
-    estado.soloGuardados = !estado.soloGuardados;
-    aplicarFiltros();
-  });
-
-  // buscador: filtra mientras se escribe
-  inputBuscar.addEventListener("input", function () {
-    estado.texto = inputBuscar.value;
-    aplicarFiltros();
-  });
 
   // quitar todos los filtros
   document.getElementById("quitar-filtro").addEventListener("click", function () {
     estado.etiqueta = null;
-    estado.soloGuardados = false;
     estado.texto = "";
-    inputBuscar.value = "";
     aplicarFiltros();
   });
 

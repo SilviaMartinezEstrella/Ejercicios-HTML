@@ -1,51 +1,53 @@
 const sesionIniciada = true;   // cámbialo a true/false para probar con sesión
 
 const fondo = document.getElementById("fondo");
-const formBuscar = document.getElementById("form-buscar");
-const inputBuscar = formBuscar.querySelector("input");
+const btnFiltros = document.getElementById('btn-filtros');
+const lateralFiltros = document.getElementById('lateral-filtros');
 
 // paneles que se abren con un botón (usuario y lateral)
 const paneles = [
   { boton: document.getElementById("btn-usuario"), panel: document.getElementById("menu-usuario") },
-  { boton: document.getElementById("btn-menu"),    panel: document.getElementById("lateral") }
+  { boton: document.getElementById("btn-menu"),    panel: document.getElementById("lateral") },
+  { boton: document.getElementById("btn-filtros"), panel: document.getElementById("lateral-filtros") }
 ];
 
 function cerrarTodo() {
   paneles.forEach(function (p) {
-    p.panel.classList.remove("abierto");
+    if (p.panel) p.panel.classList.remove("abierto");
   });
   fondo.classList.remove("abierto");
-  inputBuscar.blur();   // quita el foco, así el buscador se puede encoger
+  
 }
 
-// 1. Botones de usuario y de menú lateral
+// 1. Botones de usuario, menú lateral y filtros
 paneles.forEach(function (p) {
+  if (!p.boton || !p.panel) return;
   p.boton.addEventListener("click", function () {
     const estabaAbierto = p.panel.classList.contains("abierto");
     cerrarTodo();
     if (!estabaAbierto) {
       p.panel.classList.add("abierto");
-      if (p.panel.id === "lateral") {
+      if (p.panel.id === "lateral" || p.panel.id === "lateral-filtros") {
         fondo.classList.add("abierto");
       }
     }
   });
 });
 
-// 2. Buscador: se expande con CSS; la búsqueda la hace articulos.js
-formBuscar.addEventListener("submit", function (evento) {
-  evento.preventDefault();
-  if (inputBuscar.value.trim() === "") {
-    inputBuscar.focus();
-  }
+// Activar / desactivar etiquetas al hacer clic
+document.querySelectorAll(".tag-filtro").forEach(function (tag) {
+  tag.addEventListener("click", function () {
+    tag.classList.toggle("activo");
+  });
 });
+
 
 // 3. Clic fuera de cualquier panel → cerrar todo
 document.addEventListener("click", function (evento) {
   const dentroDePanel = paneles.some(function (p) {
-    return p.panel.contains(evento.target) || p.boton.contains(evento.target);
+    return p.panel && p.boton && (p.panel.contains(evento.target) || p.boton.contains(evento.target));
   });
-  if (!dentroDePanel && !formBuscar.contains(evento.target)) {
+  if (!dentroDePanel) {
     cerrarTodo();
   }
 });
@@ -57,8 +59,12 @@ document.addEventListener("keydown", function (evento) {
   }
 });
 
-// 5. Botón ✕ del panel lateral
+// 5. Botones ✕ de los paneles laterales
 document.getElementById("btn-cerrar").addEventListener("click", cerrarTodo);
+const btnCerrarFiltros = document.getElementById("btn-cerrar-filtros");
+if (btnCerrarFiltros) {
+  btnCerrarFiltros.addEventListener("click", cerrarTodo);
+}
 
 // 6. Modo de lectura (claro / oscuro / sepia)
 const botonesModo = document.querySelectorAll(".boton-modo[data-modo]");

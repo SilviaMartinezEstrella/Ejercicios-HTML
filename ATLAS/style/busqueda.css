@@ -1,0 +1,116 @@
+.contenedor-busqueda-grande {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0 32px;
+}
+
+.barra-busqueda-grande {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 720px;
+  padding: 8px 18px;
+  background: var(--suave);
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.barra-busqueda-grande:focus-within {
+  border-color: var(--acento);
+}
+
+.barra-busqueda-grande input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--texto-continentes);
+  font-size: 0.95rem;
+  font-weight: bold;
+  outline: none;
+}
+
+.barra-busqueda-grande input::placeholder {
+  color: var(--texto-continentes);
+  opacity: 0.85;
+}
+
+.barra-busqueda-grande button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  color: var(--texto-continentes);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.barra-busqueda-grande svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rejilla-busqueda {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.envoltorio-buscador {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+}
+
+.lista-sugerencias {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--tarjeta);
+  border: 1.5px solid var(--acento);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  z-index: 15;
+  overflow: hidden;
+}
+
+.lista-sugerencias li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.lista-sugerencias li:hover {
+  background: var(--suave);
+}
+
+.lista-sugerencias .tipo-sugerencia {
+  font-size: 0.72rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--acento);
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .rejilla-busqueda { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .rejilla-busqueda { grid-template-columns: 1fr; }
+}
